@@ -1,0 +1,6 @@
+{
+  "name": "Geccko Creator",
+  "description": "Portofolio studio kreatif & jasa pembuatan website dan aplikasi dengan desain modern, responsif, dan performa tinggi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
