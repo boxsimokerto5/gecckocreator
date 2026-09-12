@@ -1,72 +1,104 @@
 import React from 'react';
-import { Star, Quote, Sparkles, Building } from 'lucide-react';
+import { Sparkles, Star, Quote, CheckCircle2, Shield } from 'lucide-react';
 import { TESTIMONIALS, STUDIO_INFO } from '../data/portfolioData';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 relative bg-[#090d16] border-y border-slate-800/80">
+    <section className="py-20 lg:py-28 relative bg-slate-50/80 border-y border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold mb-3 border border-emerald-500/20">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Kepercayaan & Testimoni Klien</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold mb-3 border border-emerald-200">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Kepuasan & Bukti Nyata Klien</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-['Space_Grotesk']">
-            Apa Kata Mereka Tentang Geccko Creator?
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-['Space_Grotesk']">
+            Dipercaya oleh Pemilik Bisnis & Startup
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 mt-2">
-            Ulasan nyata dari founder, direktur operasional, dan pemilik bisnis yang telah mempercayakan kehadiran digital mereka kepada kami.
+          <p className="text-sm sm:text-base text-slate-600 mt-2">
+            Cerita kepuasan langsung dari para klien yang telah mengembangkan kehadiran digital bisnis mereka bersama Geccko Creator.
           </p>
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TESTIMONIALS.map((item) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {TESTIMONIALS.map((t) => (
             <div
-              key={item.id}
-              className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-emerald-500/30 transition-colors relative"
+              key={t.id}
+              id={`testimonial-card-${t.id}`}
+              className="rounded-2xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors relative"
             >
               <div>
                 {/* Rating Stars */}
-                <div className="flex items-center gap-1 mb-4 text-amber-400">
-                  {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                <div className="flex items-center gap-1 mb-4">
+                  {[...Array(t.rating)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-4 h-4 fill-amber-400 text-amber-400"
+                    />
                   ))}
+                  <span className="ml-2 text-xs font-bold text-slate-700">5.0</span>
                 </div>
 
-                {/* Testimonial Quote */}
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6 italic">
-                  "{item.content}"
+                {/* Quote Content */}
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic mb-6">
+                  "{t.content}"
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-800/80">
-                {/* Author Info */}
-                <div className="flex items-center gap-3">
+              {/* Client Info & Project Tag */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
                   <img
-                    src={item.avatar}
-                    alt={item.name}
-                    className="w-10 h-10 rounded-full object-cover border border-emerald-500/30"
+                    src={t.avatar}
+                    alt={t.name}
+                    className="w-9 h-9 rounded-full object-cover border border-slate-200"
                     referrerPolicy="no-referrer"
                   />
                   <div>
-                    <div className="text-xs font-bold text-white font-['Space_Grotesk']">
-                      {item.name}
+                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1">
+                      <span>{t.name}</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     </div>
-                    <div className="text-[11px] text-slate-400">
-                      {item.role}, {item.company}
+                    <div className="text-[11px] text-slate-500">
+                      {t.role} • <strong className="text-slate-700 font-medium">{t.company}</strong>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 text-[10px] text-emerald-400 font-medium flex items-center gap-1">
-                  <span>Proyek:</span>
-                  <span className="font-semibold text-slate-300">{item.projectTag}</span>
-                </div>
+                <span className="text-[10px] font-medium text-emerald-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200/70 shrink-0">
+                  {t.projectTag}
+                </span>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Trust Metric Bar */}
+        <div className="mt-14 max-w-4xl mx-auto p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-wrap items-center justify-around gap-6 text-center text-xs">
+          <div className="flex items-center gap-3">
+            <Shield className="w-5 h-5 text-emerald-600" />
+            <div className="text-left">
+              <div className="font-bold text-slate-900">Garansi Layanan</div>
+              <div className="text-slate-500">Revisi & perbaikan bug gratis</div>
+            </div>
+          </div>
+          <div className="h-8 w-px bg-slate-200 hidden sm:block" />
+          <div className="flex items-center gap-3">
+            <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
+            <div className="text-left">
+              <div className="font-bold text-slate-900">{STUDIO_INFO.clientSatisfaction} Kepuasan</div>
+              <div className="text-slate-500">Ratusan interaksi proyek sukses</div>
+            </div>
+          </div>
+          <div className="h-8 w-px bg-slate-200 hidden sm:block" />
+          <div className="flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 text-teal-600" />
+            <div className="text-left">
+              <div className="font-bold text-slate-900">Hak Milik Penuh (100%)</div>
+              <div className="text-slate-500">Source code & akun milik klien</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

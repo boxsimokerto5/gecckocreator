@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Mail, 
-  Phone, 
   MessageCircle, 
+  Mail, 
   Send, 
-  CheckCircle2, 
+  Sparkles, 
+  ChevronDown, 
+  ChevronUp, 
   Copy, 
   CheckCheck, 
-  ChevronDown, 
-  Sparkles, 
-  HelpCircle, 
-  MapPin, 
-  Clock 
+  Phone, 
+  Clock, 
+  ShieldAlert,
+  ArrowUpRight 
 } from 'lucide-react';
 import { STUDIO_INFO, FAQS } from '../data/portfolioData';
 
@@ -20,46 +20,19 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ selectedServiceOrPlan }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    serviceType: 'Pembuatan Website Kustom',
-    budget: 'Rp 3 - 7 Juta',
-    message: '',
-  });
-
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState('');
+  const [contactInfo, setContactInfo] = useState('');
+  const [projectCategory, setProjectCategory] = useState(selectedServiceOrPlan || 'Website Company Profile');
+  const [budgetRange, setBudgetRange] = useState('Rp 3.000.000 - Rp 7.000.000');
+  const [description, setDescription] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   useEffect(() => {
     if (selectedServiceOrPlan) {
-      setFormData((prev) => ({
-        ...prev,
-        serviceType: selectedServiceOrPlan,
-        message: `Halo Geccko Creator, saya tertarik dengan layanan/paket "${selectedServiceOrPlan}".`,
-      }));
+      setProjectCategory(selectedServiceOrPlan);
     }
   }, [selectedServiceOrPlan]);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-
-    // Auto generate WhatsApp payload as well
-    const text = 
-      `*Halo Geccko Creator, ada pesan konsultasi baru:*\n\n` +
-      `👤 *Nama:* ${formData.name}\n` +
-      `📱 *WhatsApp:* ${formData.phone}\n` +
-      `✉️ *Email:* ${formData.email || '-'}\n` +
-      `🛠️ *Layanan:* ${formData.serviceType}\n` +
-      `💰 *Anggaran:* ${formData.budget}\n` +
-      `📝 *Kebutuhan Proyek:* ${formData.message}\n`;
-
-    const waUrl = `https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  };
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(STUDIO_INFO.email);
@@ -67,274 +40,285 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedServiceO
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  return (
-    <section id="kontak" className="py-20 lg:py-28 relative">
-      {/* Background Glow */}
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-emerald-500/5 blur-[130px] pointer-events-none rounded-full" />
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const formattedMessage = 
+      `Halo Geccko Creator, perkenalkan saya ${name || 'Klien'}.\n\n` +
+      `📌 *Kebutuhan Proyek:* ${projectCategory}\n` +
+      `💼 *Kontak Balik:* ${contactInfo || '-'}\n` +
+      `💰 *Estimasi Budget:* ${budgetRange}\n` +
+      `📝 *Catatan / Kebutuhan:* ${description || 'Saya ingin konsultasi lebih lanjut terkait pembuatan website/aplikasi.'}\n\n` +
+      `Mohon tanggapan mengenai estimasi biaya dan waktu pelaksanaannya. Terima kasih!`;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    const encoded = encodeURIComponent(formattedMessage);
+    window.open(`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const toggleFaq = (index: number) => {
+    setOpenFaqIndex(openFaqIndex === index ? null : index);
+  };
+
+  return (
+    <section id="kontak" className="py-20 lg:py-28 relative bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold mb-3 border border-emerald-500/20">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Hubungi Geccko Creator</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold mb-3 border border-emerald-200">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Mulai Kolaborasi Bersama Geccko Creator</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-['Space_Grotesk']">
-            Siap Mewujudkan Proyek Digital Anda?
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-['Space_Grotesk']">
+            Siap Membangun Website & Aplikasi Impian Anda?
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 mt-2">
-            Diskusikan ide, kebutuhan fitur, atau tanyakan estimasi gratis bersama kami. Kami akan merespons dalam hitungan jam.
+          <p className="text-sm sm:text-base text-slate-600 mt-2">
+            Konsultasikan ide atau kendala sistem bisnis Anda. Tim kami siap memberikan masukan arsitektur teknis dan estimasi biaya secara gratis.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Column: Direct Info & FAQ (5 cols) */}
+          {/* Left Column: Direct Info & Channels (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Quick Contact Cards */}
-            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-2 font-['Space_Grotesk']">
-                Kontak Cepat
+            {/* Quick Contact Card */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200 shadow-xs space-y-6">
+              <h3 className="text-lg font-bold text-slate-900 font-['Space_Grotesk']">
+                Kontak Cepat & Jam Respons
               </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Kami sangat mengutamakan komunikasi yang cepat dan solutif. Anda dapat langsung mengirim pesan WhatsApp atau email resmi studio.
+              </p>
 
-              {/* WhatsApp Card */}
-              <a
-                href={`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent('Halo Geccko Creator, saya ingin konsultasi proyek.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3.5 p-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-5 h-5" />
-                </div>
-                <div className="flex-1">
-                  <div className="text-xs text-slate-400">Respon Tercepat (WhatsApp)</div>
-                  <div className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
-                    {STUDIO_INFO.whatsappDisplay}
-                  </div>
-                </div>
-              </a>
-
-              {/* Email Card */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-slate-800 text-teal-400 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400">Email Resmi Studio</div>
-                    <a 
-                      href={`mailto:${STUDIO_INFO.email}`} 
-                      className="text-sm font-bold text-white hover:text-emerald-400 transition-colors"
-                    >
-                      {STUDIO_INFO.email}
-                    </a>
-                  </div>
-                </div>
-
-                <button
-                  onClick={handleCopyEmail}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 transition-colors"
-                  title="Salin Email"
+              <div className="space-y-3 pt-2">
+                {/* WhatsApp Direct */}
+                <a
+                  href={`https://wa.me/${STUDIO_INFO.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 transition-colors group shadow-xs"
                 >
-                  {copiedEmail ? <CheckCheck className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                </button>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                      <MessageCircle className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-slate-500">WhatsApp Resmi (Chat Cepat)</div>
+                      <div className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 font-mono">
+                        {STUDIO_INFO.whatsappDisplay}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 transition-colors" />
+                </a>
+
+                {/* Email Direct */}
+                <div className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-slate-500">Email Resmi Studio</div>
+                      <a 
+                        href={`mailto:${STUDIO_INFO.email}`} 
+                        className="text-sm font-bold text-slate-900 hover:text-teal-700 transition-colors"
+                      >
+                        {STUDIO_INFO.email}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    onClick={handleCopyEmail}
+                    className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors"
+                    title="Salin alamat email"
+                  >
+                    {copiedEmail ? (
+                      <CheckCheck className="w-4 h-4 text-emerald-600" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
               </div>
 
-              <div className="pt-2 text-xs text-slate-400 space-y-1.5 border-t border-slate-800/80">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Jam Operasional: Senin - Sabtu (08.30 - 21.00 WIB)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-teal-400" />
-                  <span>Melayani Klien Seluruh Indonesia & Internasional (Remote)</span>
+              {/* Working Hours */}
+              <div className="pt-4 border-t border-slate-200 flex items-center gap-3 text-xs text-slate-600">
+                <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div>
+                  <strong className="text-slate-900">Senin - Sabtu (08:00 - 21:00 WIB)</strong>
+                  <div className="text-[11px] text-slate-500">Pesan di luar jam kerja tetap kami respon di pagi hari berikutnya.</div>
                 </div>
               </div>
             </div>
 
-            {/* Mini FAQ Accordion */}
-            <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800">
-              <div className="flex items-center gap-2 mb-4">
-                <HelpCircle className="w-4 h-4 text-emerald-400" />
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider font-['Space_Grotesk']">
-                  Pertanyaan Sering Ditanyakan (FAQ)
-                </h3>
+            {/* Why Geccko Creator Mini Box */}
+            <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2.5 text-xs text-emerald-950">
+              <div className="font-bold flex items-center gap-1.5 text-emerald-900">
+                <Sparkles className="w-4 h-4 text-emerald-600" />
+                <span>Kenapa Memilih Geccko Creator?</span>
               </div>
-
-              <div className="space-y-2.5">
-                {FAQS.slice(0, 4).map((faq, idx) => {
-                  const isOpen = openFaqIndex === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className="rounded-xl border border-slate-800/80 overflow-hidden bg-slate-950/40"
-                    >
-                      <button
-                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        className="w-full text-left p-3 text-xs font-semibold text-slate-200 hover:text-white flex items-center justify-between gap-2 transition-colors"
-                      >
-                        <span>{faq.question}</span>
-                        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-emerald-400' : ''}`} />
-                      </button>
-                      {isOpen && (
-                        <div className="px-3 pb-3 text-xs text-slate-400 leading-relaxed border-t border-slate-800/50 pt-2 bg-slate-900/30">
-                          {faq.answer}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              <ul className="space-y-1.5 text-slate-700 pl-1">
+                <li>• Desain kustom elegan, tidak memakai template pasaran kaku</li>
+                <li>• Kecepatan akses tinggi dioptimalkan untuk SEO Google</li>
+                <li>• Source code bersih, modular, dan hak kepemilikan 100% milik Anda</li>
+                <li>• Pendampingan pasca launching hingga website berjalan lancar</li>
+              </ul>
             </div>
           </div>
 
           {/* Right Column: Interactive Consultation Form (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl relative">
-              {submitted ? (
-                <div className="text-center py-12 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white font-['Space_Grotesk']">
-                    Pesan Konsultasi Terkirim!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                    Terima kasih telah menghubungi <strong className="text-emerald-400">Geccko Creator</strong>. Tab WhatsApp Anda telah terbuka untuk melanjutkan percakapan langsung dengan tim kami.
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="px-5 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 rounded-lg"
-                  >
-                    Kirim Pesan Lain
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="border-b border-slate-800 pb-3 mb-4">
-                    <h3 className="text-base sm:text-lg font-bold text-white font-['Space_Grotesk']">
-                      Formulir Konsultasi Proyek
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Isi data ringkas di bawah ini untuk mendapatkan proposal dan rancangan solusi awal.
-                    </p>
-                  </div>
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <h3 className="text-xl font-bold text-slate-900 font-['Space_Grotesk'] mb-1">
+                Formulir Diskusi Proyek
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 mb-6">
+                Isi form singkat di bawah ini. Tombol akan otomatis memformat pesan ke WhatsApp studio kami.
+              </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Nama Lengkap / Perusahaan *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Contoh: Hendrik Pratama"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Nomor WhatsApp *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="Contoh: 081234567890"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Alamat Email (Opsional)
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="nama@email.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Jenis Layanan / Kebutuhan
-                      </label>
-                      <select
-                        value={formData.serviceType}
-                        onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                      >
-                        <option value="Pembuatan Website Kustom">Pembuatan Website Kustom</option>
-                        <option value="Aplikasi Web & SaaS Kustom">Aplikasi Web & SaaS Kustom</option>
-                        <option value="Website Toko Online (E-Commerce)">Website Toko Online (E-Commerce)</option>
-                        <option value="Aplikasi Mobile & PWA">Aplikasi Mobile & PWA</option>
-                        <option value="Desain UI/UX & Redesign">Desain UI/UX & Redesign</option>
-                        <option value="Maintenance & Optimasi SEO">Maintenance & Optimasi SEO</option>
-                        <option value="Lainnya / Konsultasi Bebas">Lainnya / Konsultasi Bebas</option>
-                      </select>
-                    </div>
-                  </div>
-
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Name */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Estimasi Alokasi Anggaran
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Nama Lengkap Anda *
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {['< Rp 3 Juta', 'Rp 3 - 7 Juta', 'Rp 7 - 15 Juta', '> Rp 15 Juta'].map((b) => (
-                        <button
-                          type="button"
-                          key={b}
-                          onClick={() => setFormData({ ...formData, budget: b })}
-                          className={`py-2 px-2.5 rounded-lg text-xs font-medium border text-center transition-colors ${
-                            formData.budget === b
-                              ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400 font-bold'
-                              : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-700'
-                          }`}
-                        >
-                          {b}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Ceritakan Kebutuhan atau Ide Proyek Anda *
-                    </label>
-                    <textarea
+                    <input
+                      type="text"
                       required
-                      rows={4}
-                      placeholder="Jelaskan jenis bisnis Anda, fitur yang diinginkan, referensi website yang Anda sukai, atau target tanggal selesai..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Contoh: Budi Santoso"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    id="submit-consultation-btn"
-                    className="w-full py-3.5 px-4 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-400 hover:from-emerald-300 hover:to-teal-300 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.01] active:scale-[0.99]"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>Kirim Formulir & Mulai Diskusi (WhatsApp)</span>
-                  </button>
-
-                  <div className="text-[11px] text-slate-500 text-center">
-                    Data Anda aman dan hanya digunakan untuk keperluan konsultasi proyek resmi.
+                  {/* Phone / Contact */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      No. WhatsApp / Email *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={contactInfo}
+                      onChange={(e) => setContactInfo(e.target.value)}
+                      placeholder="Contoh: 081234567890"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
+                    />
                   </div>
-                </form>
-              )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Project Category */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Tipe Layanan / Proyek
+                    </label>
+                    <select
+                      value={projectCategory}
+                      onChange={(e) => setProjectCategory(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all cursor-pointer"
+                    >
+                      <option value="Website Landing Page">Website Landing Page</option>
+                      <option value="Website Company Profile">Website Company Profile</option>
+                      <option value="Toko Online / E-Commerce">Toko Online / E-Commerce</option>
+                      <option value="Web App & SaaS Kustom">Web App & SaaS Kustom</option>
+                      <option value="Aplikasi Mobile & PWA">Aplikasi Mobile & PWA</option>
+                      <option value="Desain UI/UX Figma">Desain UI/UX Figma</option>
+                      <option value="Paket Starter Web">Paket Starter Web</option>
+                      <option value="Paket Business Pro">Paket Business Pro</option>
+                      <option value="Paket Custom App & SaaS">Paket Custom App & SaaS</option>
+                    </select>
+                  </div>
+
+                  {/* Budget */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Estimasi Alokasi Anggaran
+                    </label>
+                    <select
+                      value={budgetRange}
+                      onChange={(e) => setBudgetRange(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all cursor-pointer"
+                    >
+                      <option value="< Rp 3.000.000">&lt; Rp 3.000.000</option>
+                      <option value="Rp 3.000.000 - Rp 7.000.000">Rp 3.000.000 - Rp 7.000.000</option>
+                      <option value="Rp 7.000.000 - Rp 15.000.000">Rp 7.000.000 - Rp 15.000.000</option>
+                      <option value="> Rp 15.000.000 (Skala Enterprise)">&gt; Rp 15.000.000 (Skala Enterprise)</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Deskripsi Singkat Ide & Fitur yang Diinginkan
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Ceritakan tentang tujuan website, referensi contoh web yang Anda sukai, atau fitur khusus yang dibutuhkan..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 transition-all"
+                  />
+                </div>
+
+                {/* Submit button */}
+                <button
+                  type="submit"
+                  id="submit-contact-form-btn"
+                  className="w-full py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center justify-center gap-2 shadow-sm shadow-emerald-600/20 transition-all hover:scale-[1.01] active:scale-[0.99]"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Kirim Pesan & Buka Diskusi WhatsApp</span>
+                </button>
+
+                <div className="text-[11px] text-slate-500 text-center">
+                  Data Anda dijaga kerahasiaannya dan tidak akan pernah dibagikan ke pihak ketiga.
+                </div>
+              </form>
             </div>
+          </div>
+        </div>
+
+        {/* Interactive FAQ Section */}
+        <div id="faq" className="mt-20 pt-16 border-t border-slate-200">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h3 className="text-2xl font-bold text-slate-900 font-['Space_Grotesk']">
+              Pertanyaan yang Sering Diajukan (FAQ)
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Jawaban cepat seputar proses, kepemilikan data, dan garansi layanan Geccko Creator.
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto space-y-3">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  id={`faq-item-${idx}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden transition-colors"
+                >
+                  <button
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-xs sm:text-sm text-slate-900 hover:text-emerald-700 focus:outline-none"
+                  >
+                    <span>{item.question}</span>
+                    {isOpen ? (
+                      <ChevronUp className="w-4 h-4 text-emerald-600 shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 bg-white">
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
