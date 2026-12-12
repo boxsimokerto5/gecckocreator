@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Sparkles, MessageCircle, Code2 } from 'lucide-react';
-import { STUDIO_INFO } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { BRAND_ASSETS } from '../data/portfolioData';
 
 interface NavbarProps {
   onOpenContact?: () => void;
@@ -8,18 +9,14 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('beranda');
+  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 24);
 
-      const sections = ['beranda', 'layanan', 'proyek', 'kalkulator', 'alur-kerja', 'paket', 'faq', 'kontak'];
+      const sections = ['beranda', 'layanan', 'proyek', 'kalkulator', 'alur-kerja', 'paket', 'kontak'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -35,69 +32,66 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
     { name: 'Beranda', href: '#beranda', id: 'beranda' },
     { name: 'Layanan', href: '#layanan', id: 'layanan' },
-    { name: 'Proyek Unggulan', href: '#proyek', id: 'proyek' },
-    { name: 'Estimasi Biaya', href: '#kalkulator', id: 'kalkulator' },
-    { name: 'Alur Kerja', href: '#alur-kerja', id: 'alur-kerja' },
-    { name: 'Paket Harga', href: '#paket', id: 'paket' },
-    { name: 'Kontak', href: '#kontak', id: 'kontak' },
+    { name: 'Proyek', href: '#proyek', id: 'proyek' },
+    { name: 'Kalkulator', href: '#kalkulator', id: 'kalkulator' },
+    { name: 'Harga', href: '#paket', id: 'paket' },
   ];
 
   const handleNavClick = (href: string) => {
-    setMobileMenuOpen(false);
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const openWhatsApp = () => {
-    const message = encodeURIComponent('Halo Geccko Creator, saya tertarik untuk konsultasi pembuatan website / aplikasi.');
-    window.open(`https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
-  };
-
   return (
     <header
       id="main-navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         isScrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs py-3.5'
-          : 'bg-transparent py-5'
+          ? 'bg-[#FBF7F2]/95 backdrop-blur-md border-b border-[#E4D3C0] py-2 lg:py-3'
+          : 'bg-[#FBF7F2]/85 backdrop-blur-sm border-b border-[#E4D3C0]/50 lg:border-transparent py-2 lg:py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
+        <div className="flex items-center justify-between gap-8 h-10 lg:h-auto">
+          {/* Zone 1: Brand Wordmark & Square Logo */}
           <a
             href="#beranda"
             id="brand-logo-link"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B4E24] rounded-lg whitespace-nowrap shrink-0"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('#beranda');
             }}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold shadow-sm shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200">
-              <span className="text-lg tracking-tight font-black font-['Space_Grotesk']">G</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-1.5 font-['Space_Grotesk']">
-                Geccko <span className="text-emerald-600">Creator</span>
-              </span>
-              <span className="text-[10px] text-slate-500 tracking-wider uppercase font-medium">
-                Web & App Studio
-              </span>
-            </div>
+            {!logoError ? (
+              <img
+                src={BRAND_ASSETS.logoSquare}
+                alt="Logo Geccko Creator"
+                className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl object-cover border border-[#DECBB6] shadow-xs group-hover:scale-105 transition-transform duration-200"
+                referrerPolicy="no-referrer"
+                onError={() => setLogoError(true)}
+              />
+            ) : (
+              <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-[#8B4E24] flex items-center justify-center text-[#FFFDF9] font-bold text-base font-['Outfit']">
+                G
+              </div>
+            )}
+            <span className="text-base lg:text-lg font-bold text-[#2C1A11] tracking-tight font-['Outfit'] whitespace-nowrap shrink-0">
+              Geccko <span className="text-[#8B4E24]">Creator</span>
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/90 border border-slate-200/90 px-3.5 py-1.5 rounded-full shadow-xs backdrop-blur-sm">
+          {/* Zone 2: Clean Typographic Nav Links (Desktop) */}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Navigasi Utama">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -105,32 +99,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                   key={link.id}
                   id={`nav-link-${link.id}`}
                   onClick={() => handleNavClick(link.href)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
+                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B4E24] rounded ${
                     isActive
-                      ? 'bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/70'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                      ? 'text-[#8B4E24] font-semibold'
+                      : 'text-[#5C4030] hover:text-[#2C1A11]'
                   }`}
                 >
-                  {link.name}
+                  <span>{link.name}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="desktopNavUnderline"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8B4E24] rounded-full"
+                    />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            <button
-              id="navbar-wa-btn"
-              onClick={openWhatsApp}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:text-emerald-700 bg-white border border-slate-200 rounded-lg hover:border-emerald-300 shadow-xs transition-colors"
-              title="Hubungi via WhatsApp"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
-              <span>WhatsApp</span>
-            </button>
-
-            <button
+          {/* Zone 3: Single Primary Action */}
+          <div className="flex items-center shrink-0">
+            <motion.button
               id="navbar-cta-btn"
+              whileTap={{ scale: 0.96 }}
               onClick={() => {
                 if (onOpenContact) {
                   onOpenContact();
@@ -138,79 +130,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                   handleNavClick('#kontak');
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm shadow-emerald-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-3.5 lg:px-4 min-h-[40px] lg:min-h-[38px] text-xs font-semibold text-[#FFFDF9] bg-[#8B4E24] hover:bg-[#733E1A] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B4E24] focus-visible:ring-offset-2"
             >
-              <Sparkles className="w-3.5 h-3.5" />
               <span>Mulai Proyek</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              id="mobile-menu-toggle"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-slate-900 focus:outline-none shadow-xs"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div id="mobile-nav-drawer" className="lg:hidden border-b border-slate-200 bg-white/98 px-4 pt-3 pb-6 mt-3 space-y-2 shadow-lg animate-in fade-in slide-in-from-top-3">
-          <div className="flex items-center justify-between px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-medium mb-3">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              {STUDIO_INFO.statusText}
-            </span>
-            <Code2 className="w-4 h-4 text-emerald-700" />
-          </div>
-
-          <div className="grid grid-cols-1 gap-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleNavClick(link.href)}
-                className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  activeSection === link.id
-                    ? 'bg-emerald-50 text-emerald-800 font-semibold'
-                    : 'text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
-                }`}
-              >
-                {link.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="pt-4 border-t border-slate-200 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openWhatsApp();
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
-              Chat WhatsApp Langsung
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleNavClick('#kontak');
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              Mulai Konsultasi Proyek
-            </button>
-          </div>
-        </div>
-      )}
     </header>
   );
 };

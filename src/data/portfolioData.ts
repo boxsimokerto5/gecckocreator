@@ -1,18 +1,29 @@
 import { Project, Service, Testimonial, PricingPlan, FAQItem } from '../types';
+import nexusPosImg from '../assets/images/project_nexus_pos_1797054139957.jpg';
+import auraLivingImg from '../assets/images/project_aura_living_1797054140543.jpg';
+import kopiKulturaImg from '../assets/images/project_kopi_kultura_1797054140962.jpg';
+import medicaPulseImg from '../assets/images/project_medica_pulse_1797054140865.jpg';
+import finTrackrImg from '../assets/images/project_fintrackr_saas_1797054142168.jpg';
+import veloceLogisticsImg from '../assets/images/project_veloce_logistics_1797054141290.jpg';
+
+export const BRAND_ASSETS = {
+  logoSquare: '/assets/aistudio/Tanpa_judul__512_x_512_px__20261210_110003_0000_2e375243.png',
+  heroBanner: '/assets/aistudio/Tanpa_judul__4096_x_2304_px__20261210_110503_0000_22913405.png',
+};
 
 export const STUDIO_INFO = {
   name: 'Geccko Creator',
   tagline: 'Digital Studio Pembuatan Website & Aplikasi Modern',
   shortDesc: 'Kami merancang dan membangun website & aplikasi kustom berkinerja tinggi, responsif, dan estetis untuk akselerasi bisnis Anda.',
   email: 'eccko.w9@gmail.com',
-  whatsappNumber: '6285755735676', // Format standard for wa.me
+  whatsappNumber: '6285755735676',
   whatsappDisplay: '+62 857-5573-5676',
   location: 'Indonesia',
   yearsExperience: '5+ Tahun',
   projectsCompleted: '65+',
   clientSatisfaction: '99.4%',
   uptimeGuarantee: '99.9%',
-  statusText: 'Menerima Proyek Baru (Q1/Q2)',
+  statusText: 'Menerima Proyek Baru',
 };
 
 export const PROJECTS: Project[] = [
@@ -39,9 +50,9 @@ export const PROJECTS: Project[] = [
       'Manajemen peran kasir, supervisor, dan owner dengan audit log',
     ],
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'WebSocket'],
-    thumbnail: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80',
+    thumbnail: nexusPosImg,
     mockupType: 'desktop',
-    accentColor: '#10b981', // emerald
+    accentColor: '#8B4E24',
     year: '2025',
     duration: '6 Minggu',
     liveUrl: 'https://nexuspos-preview.example.com',
@@ -78,9 +89,9 @@ export const PROJECTS: Project[] = [
       'Formulir janji temu & presentasi desain langsung terhubung ke email & WA',
     ],
     techStack: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'Cloudinary CDN'],
-    thumbnail: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    thumbnail: auraLivingImg,
     mockupType: 'dual',
-    accentColor: '#6366f1', // indigo
+    accentColor: '#6E4228',
     year: '2025',
     duration: '4 Minggu',
     liveUrl: 'https://auraliving-preview.example.com',
@@ -118,9 +129,9 @@ export const PROJECTS: Project[] = [
       'Admin dashboard untuk cetak label pengiriman & status resi',
     ],
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Express API', 'Midtrans Gateway', 'RajaOngkir'],
-    thumbnail: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80',
+    thumbnail: kopiKulturaImg,
     mockupType: 'dual',
-    accentColor: '#f59e0b', // amber
+    accentColor: '#A66332',
     year: '2024',
     duration: '5 Minggu',
     liveUrl: 'https://kopikultura-preview.example.com',
@@ -157,9 +168,9 @@ export const PROJECTS: Project[] = [
       'Integrasi pembayaran non-tunai & klaim asuransi mandiri',
     ],
     techStack: ['React PWA', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Socket.io'],
-    thumbnail: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
+    thumbnail: medicaPulseImg,
     mockupType: 'mobile',
-    accentColor: '#06b6d4', // cyan
+    accentColor: '#3E6B38',
     year: '2024',
     duration: '7 Minggu',
     liveUrl: 'https://medicapulse-preview.example.com',
@@ -196,9 +207,9 @@ export const PROJECTS: Project[] = [
       'Multi-user dengan pengaturan hak akses akuntan vs staff',
     ],
     techStack: ['React', 'TypeScript', 'Recharts', 'Tailwind CSS', 'Supabase', 'Node.js'],
-    thumbnail: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80',
+    thumbnail: finTrackrImg,
     mockupType: 'desktop',
-    accentColor: '#3b82f6', // blue
+    accentColor: '#8B4E24',
     year: '2024',
     duration: '6 Minggu',
     liveUrl: 'https://fintrackr-preview.example.com',
@@ -235,9 +246,9 @@ export const PROJECTS: Project[] = [
       'Portal pengecekan resi publik untuk kenyamanan konsumen',
     ],
     techStack: ['React', 'Leaflet Map', 'Tailwind CSS', 'Express', 'Redis', 'PostgreSQL'],
-    thumbnail: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    thumbnail: veloceLogisticsImg,
     mockupType: 'desktop',
-    accentColor: '#8b5cf6', // purple
+    accentColor: '#5C3A21',
     year: '2024',
     duration: '7 Minggu',
     liveUrl: 'https://veloce-preview.example.com',
@@ -416,7 +427,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Starter Web',
     tagline: 'Solusi cepat & hemat untuk personal brand atau profil bisnis baru.',
     price: 'Rp 2.500.000',
-    priceNote: 'Sekali bayar (One-time)',
+    priceNote: 'Sekali bayar',
     deliveryTime: '5 - 7 Hari Kerja',
     bestFor: 'Cocok untuk Landing Page satu halaman, profil UMKM, atau CV portofolio.',
     features: [
@@ -436,7 +447,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Business Pro',
     tagline: 'Pilihan terpopuler untuk perusahaan berkembang yang butuh tampilan berkelas.',
     price: 'Rp 4.900.000',
-    priceNote: 'Sekali bayar (One-time)',
+    priceNote: 'Sekali bayar',
     isPopular: true,
     deliveryTime: '10 - 14 Hari Kerja',
     bestFor: 'Cocok untuk Company Profile lengkap, Katalog Produk, atau Agensi.',
@@ -458,7 +469,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'Custom App & SaaS',
     tagline: 'Pengembangan sistem web atau mobile kustom dengan arsitektur canggih.',
     price: 'Mulai Rp 8.500.000',
-    priceNote: 'Disesuaikan dengan cakupan fitur',
+    priceNote: 'Sesuai cakupan fitur',
     deliveryTime: '3 - 8 Minggu',
     bestFor: 'Cocok untuk Startup, E-commerce Otomatis, Sistem Kasir POS, atau CRM.',
     features: [
@@ -482,7 +493,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Hendrik Wijaya',
     role: 'Operations Director',
     company: 'Nexus Retail Group',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+    avatar: 'HW',
     rating: 5,
     content: 'Geccko Creator sangat luar biasa. Aplikasi kasir dan inventori cabang kami berjalan sangat stabil tanpa jeda. Rekomendasi terbaik untuk siapa saja yang butuh web app serius!',
     projectTag: 'NexusPOS Web App',
@@ -492,7 +503,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Clara Santoso, IAI',
     role: 'Principal Architect',
     company: 'Aura Living Studio',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80',
+    avatar: 'CS',
     rating: 5,
     content: 'Komunikasi selama pembuatan website sangat jelas dan solutif. Hasil desainnya melebihi ekspektasi kami, sangat clean dan elegan sesuai estetika arsitektur kami.',
     projectTag: 'Aura Living Portfolio',
@@ -502,7 +513,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Reza Fahlevi',
     role: 'Co-Founder',
     company: 'KopiKultura Roastery',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+    avatar: 'RF',
     rating: 5,
     content: 'Fitur langganan kopi dan pembayaran QRIS otomatis langsung meningkatkan penjualan online kami. Pelanggan tidak perlu lagi kirim bukti transfer manual via WA!',
     projectTag: 'KopiKultura E-Commerce',
@@ -512,7 +523,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'dr. Satria Nugroho',
     role: 'Direktur Medis',
     company: 'Klinik Utama Sejahtera',
-    avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80',
+    avatar: 'SN',
     rating: 5,
     content: 'Pengerjaan tepat waktu, responsif terhadap revisi, dan kode yang dihasilkan sangat rapi. Pasien kami senang dengan antrean online yang transparan di HP mereka.',
     projectTag: 'MedicaPulse Portal',

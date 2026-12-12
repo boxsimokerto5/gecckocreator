@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -9,6 +10,7 @@ import { PricingSection } from './components/PricingSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 
 export default function App() {
   const [selectedServiceOrPlan, setSelectedServiceOrPlan] = useState<string>('');
@@ -37,42 +39,34 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-['Plus_Jakarta_Sans',sans-serif]">
-      {/* Navigation Bar */}
-      <Navbar onOpenContact={scrollToContact} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#FBF7F2] text-[#2C1A11] font-['Plus_Jakarta_Sans',sans-serif] pb-16 lg:pb-0">
+        <Navbar onOpenContact={scrollToContact} />
 
-      {/* Main Content Sections */}
-      <main id="main-content">
-        {/* Hero Section with Interactive Mockup Showcase */}
-        <Hero
-          onExploreProjects={scrollToProjects}
-          onOpenEstimator={scrollToEstimator}
-        />
+        <main id="main-content">
+          <Hero
+            onExploreProjects={scrollToProjects}
+            onOpenEstimator={scrollToEstimator}
+          />
 
-        {/* Featured Projects Showcase with Case Study Modals */}
-        <ProjectsSection />
+          <ServicesSection onSelectService={handleSelectService} />
 
-        {/* Core Services Offerings */}
-        <ServicesSection onSelectService={handleSelectService} />
+          <ProjectsSection />
 
-        {/* Interactive Cost & Timeline Estimator */}
-        <CostEstimator />
+          <CostEstimator />
 
-        {/* 5-Step Clear Delivery Workflow */}
-        <WorkflowSection />
+          <WorkflowSection />
 
-        {/* Transparent Pricing Packages */}
-        <PricingSection onSelectPlan={handleSelectPlan} />
+          <PricingSection onSelectPlan={handleSelectPlan} />
 
-        {/* Client Testimonials & Social Proof */}
-        <TestimonialsSection />
+          <TestimonialsSection />
 
-        {/* Contact, Inquiries & FAQ */}
-        <ContactSection selectedServiceOrPlan={selectedServiceOrPlan} />
-      </main>
+          <ContactSection selectedServiceOrPlan={selectedServiceOrPlan} />
+        </main>
 
-      {/* Studio Footer */}
-      <Footer />
-    </div>
+        <Footer />
+        <MobileBottomNav />
+      </div>
+    </MotionConfig>
   );
 }

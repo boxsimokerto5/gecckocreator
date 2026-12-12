@@ -1,14 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  ArrowUpRight, 
-  ExternalLink, 
-  Sparkles, 
-  Layers, 
-  Check, 
-  Eye, 
-  Code2, 
-  Building2 
-} from 'lucide-react';
+import { ArrowUpRight, Eye, Building2 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project, ProjectCategory } from '../types';
 import { ProjectModal } from './ProjectModal';
@@ -18,62 +10,62 @@ export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const categories: { key: ProjectCategory; label: string }[] = [
-    { key: 'all', label: 'Semua Proyek' },
-    { key: 'webapp', label: 'Web App & SaaS' },
+    { key: 'all', label: 'Semua' },
+    { key: 'webapp', label: 'Web App' },
     { key: 'ecommerce', label: 'E-Commerce' },
-    { key: 'company', label: 'Company Profile' },
-    { key: 'mobile', label: 'Mobile & Portal' },
+    { key: 'company', label: 'Company' },
+    { key: 'mobile', label: 'Mobile' },
   ];
 
-  const filteredProjects = activeCategory === 'all'
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === activeCategory);
+  const filteredProjects =
+    activeCategory === 'all'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="proyek" className="py-20 lg:py-28 relative bg-white">
-      {/* Background Subtle Accent */}
-      <div className="absolute top-1/2 left-0 w-72 h-72 bg-emerald-100/30 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 right-0 w-72 h-72 bg-teal-100/30 blur-[120px] pointer-events-none rounded-full" />
-
+    <section id="proyek" className="py-16 lg:py-28 relative bg-[#FBF7F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 lg:mb-12 gap-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold mb-3 border border-emerald-200">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Portofolio Pilihan Geccko Creator</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-['Space_Grotesk']">
+            <p className="text-xs font-semibold tracking-wide text-[#8B4E24] mb-2">
+              Portofolio Pilihan Geccko Creator
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#2C1A11] tracking-tight font-['Outfit'] text-balance">
               Proyek Unggulan yang Kami Bangun
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-xl">
-              Setiap proyek dirancang dengan arsitektur kode yang bersih, performa responsif, dan estetika modern yang membantu klien meraih tujuan bisnis mereka.
+            <p className="text-sm sm:text-base text-[#5C4030] mt-2 max-w-xl">
+              Setiap proyek dirancang dengan arsitektur kode yang bersih, performa responsif, dan estetika matang untuk membantu klien mencapai target bisnis mereka.
             </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80">
+          {/* Horizontal Scrollable Category Filter on Mobile */}
+          <div className="flex items-center gap-1.5 bg-[#F3E9DC] p-1.5 rounded-2xl border border-[#E4D3C0] overflow-x-auto no-scrollbar max-w-full">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.key;
-              const count = cat.key === 'all' 
-                ? PROJECTS.length 
-                : PROJECTS.filter((p) => p.category === cat.key).length;
+              const count =
+                cat.key === 'all'
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.category === cat.key).length;
 
               return (
                 <button
                   key={cat.key}
                   id={`filter-cat-${cat.key}`}
                   onClick={() => setActiveCategory(cat.key)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
-                    isActive
-                      ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
+                  className={`relative px-3.5 min-h-[40px] rounded-xl text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive ? 'text-[#FFFDF9] font-semibold' : 'text-[#5C4030] hover:text-[#2C1A11]'
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'
-                  }`}>
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectFilterActivePill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 bg-[#8B4E24] rounded-xl"
+                    />
+                  )}
+                  <span className="relative z-10">{cat.label}</span>
+                  <span className={`relative z-10 tabular-nums text-[11px] ${isActive ? 'text-[#F3E9DC]' : 'text-[#8A6A56]'}`}>
                     {count}
                   </span>
                 </button>
@@ -82,43 +74,42 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredProjects.map((project) => (
-            <div
+        <p className="md:hidden text-xs font-medium text-[#8B4E24] mb-4">
+          Geser kartu ke samping · Ketuk untuk lihat studi kasus
+        </p>
+
+        {/* Mobile Horizontal Swipe Carousel -> Desktop Grid */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0">
+          {filteredProjects.map((project, index) => (
+            <motion.div
               key={project.id}
               id={`project-card-${project.id}`}
-              className="group rounded-2xl bg-white border border-slate-200/80 hover:border-emerald-300 hover:shadow-xl shadow-xs transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer"
+              layout
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+              whileTap={{ scale: 0.98 }}
+              whileHover={{ y: -4 }}
+              className="w-[84vw] sm:w-[340px] md:w-auto shrink-0 snap-center group rounded-3xl bg-[#FFFDF9] border border-[#E4D3C0] hover:border-[#8B4E24]/70 transition-colors duration-200 flex flex-col justify-between overflow-hidden cursor-pointer"
               onClick={() => setSelectedProject(project)}
             >
               {/* Card Image Preview */}
-              <div className="relative h-52 sm:h-56 overflow-hidden bg-slate-100">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#EFE3D4]">
                 <img
                   src={project.thumbnail}
                   alt={project.title}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-                
-                {/* Top Badges */}
-                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/95 text-emerald-800 border border-slate-200 shadow-xs backdrop-blur-sm">
-                    {project.categoryLabel}
-                  </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/90 text-slate-700 border border-slate-200 shadow-xs backdrop-blur-sm">
-                    {project.year}
-                  </span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2C1A11]/75 via-[#2C1A11]/15 to-transparent" />
 
-                {/* Bottom Overlay Metric inside image */}
                 {project.demoMetrics && project.demoMetrics.length > 0 && (
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-2">
-                    <div className="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md border border-slate-200 text-[11px] text-slate-800 font-medium flex items-center gap-1.5 shadow-xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>{project.demoMetrics[0].label}:</span>
-                      <strong className="text-emerald-700 font-bold">{project.demoMetrics[0].value}</strong>
-                    </div>
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-[#FFFDF9]">
+                    <span className="text-[#F3E9DC]">{project.demoMetrics[0].label}</span>
+                    <strong className="font-bold font-['Outfit'] tabular-nums">
+                      {project.demoMetrics[0].value}
+                    </strong>
                   </div>
                 )}
               </div>
@@ -126,57 +117,50 @@ export const ProjectsSection: React.FC = () => {
               {/* Card Body */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1.5">
-                    <Building2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{project.client}</span>
+                  <div className="flex items-center gap-2 text-xs text-[#8A6A56] mb-2">
+                    <span className="font-semibold text-[#8B4E24]">{project.categoryLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{project.year}</span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-1 font-['Space_Grotesk']">
+                  <h3 className="text-lg font-bold text-[#2C1A11] group-hover:text-[#8B4E24] transition-colors line-clamp-1 font-['Outfit']">
                     {project.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                  <div className="flex items-center gap-1.5 text-xs text-[#8A6A56] mt-1 mb-2.5">
+                    <Building2 className="w-3.5 h-3.5 text-[#8B4E24] shrink-0" />
+                    <span>{project.client}</span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[#5C4030] line-clamp-2 leading-relaxed">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-100">
-                  {/* Tech Stack Chips */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.techStack.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-50 border border-slate-200/80 text-slate-600"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.length > 3 && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-50 border border-slate-200 text-slate-400">
-                        +{project.techStack.length - 3}
-                      </span>
-                    )}
+                <div className="mt-5 pt-4 border-t border-[#EFE3D4]">
+                  <div className="text-[11px] font-mono text-[#8A6A56] mb-3.5 truncate">
+                    {project.techStack.slice(0, 3).join(' · ')}
+                    {project.techStack.length > 3 ? ` · +${project.techStack.length - 3}` : ''}
                   </div>
 
-                  {/* Action Link */}
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    <span className="text-emerald-700 font-semibold group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                  <div className="flex items-center justify-between text-xs min-h-[28px]">
+                    <span className="text-[#8B4E24] font-semibold group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
                       <span>Pelajari Solusi</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                    <span className="text-[#8A6A56] text-[11px] flex items-center gap-1">
                       <Eye className="w-3 h-3" />
-                      Detail Lengkap
+                      <span>Detail</span>
                     </span>
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Detail Case Study Modal */}
+      {/* Detail Case Study Bottom Sheet / Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
